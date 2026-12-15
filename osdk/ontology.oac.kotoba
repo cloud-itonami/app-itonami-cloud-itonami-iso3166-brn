@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-brn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.brnmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-brn")
+  (:iri-base "https://itonami.cloud/ns/brn-market-entry-compliance#")
+
+  (class :brn-market-entry-compliance/MarketEntryApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:brn-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brn-market-entry-compliance/entityId)
+    (:required [:brn-market-entry-compliance/entityId :brn-market-entry-compliance/applicantName :brn-market-entry-compliance/submissionTimestamp :brn-market-entry-compliance/currentPhase :brn-market-entry-compliance/isEligible])
+    (:invariant "Every market-entry application must pass through the governor before reaching an approved or rejected terminal state.")
+    (:meaning "governor"))
+
+  (class :brn-market-entry-compliance/RocbnRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:brn-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brn-market-entry-compliance/registrationId)
+    (:required [:brn-market-entry-compliance/registrationId :brn-market-entry-compliance/companyName :brn-market-entry-compliance/registrationDate :brn-market-entry-compliance/paidCapital :brn-market-entry-compliance/isActive :brn-market-entry-compliance/entityId])
+    (:invariant "A registration is active only if paidCapital is positive and isActive is true; no registration may be both active and archived.")
+    (:meaning "facts"))
+
+  (class :brn-market-entry-compliance/ProcurementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:brn-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brn-market-entry-compliance/procurementId)
+    (:required [:brn-market-entry-compliance/procurementId :brn-market-entry-compliance/tenderTitle :brn-market-entry-compliance/estimatedValue :brn-market-entry-compliance/awardDate :brn-market-entry-compliance/isAwarded :brn-market-entry-compliance/registrationId])
+    (:invariant "A procurement record may only be awarded when isAwarded transitions from false to true and awardDate is set.")
+    (:meaning "phase"))
+
+  (class :brn-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:brn-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brn-market-entry-compliance/catalogEntryId)
+    (:required [:brn-market-entry-compliance/catalogEntryId :brn-market-entry-compliance/category :brn-market-entry-compliance/itemName :brn-market-entry-compliance/sourceUrl :brn-market-entry-compliance/retrievedAt :brn-market-entry-compliance/provisionId])
+    (:invariant "Every catalog entry must cite a sourceUrl that was actually fetched and read on retrievedAt; entries without a verified source are invalid.")
+    (:meaning "facts"))
+
+  (class :brn-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:brn-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brn-market-entry-compliance/provisionId)
+    (:required [:brn-market-entry-compliance/provisionId :brn-market-entry-compliance/chapterTitle :brn-market-entry-compliance/sectionNumber :brn-market-entry-compliance/effectiveDate :brn-market-entry-compliance/isAmended :brn-market-entry-compliance/procurementId])
+    (:invariant "Statute provisions are keyed by uppercase ISO3 country code and must reflect the current consolidated text as of effectiveDate.")
+    (:meaning "facts"))
+
+  (class :brn-market-entry-compliance/ComplianceAuditLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:brn-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :brn-market-entry-compliance/ledgerEntryId)
+    (:required [:brn-market-entry-compliance/ledgerEntryId :brn-market-entry-compliance/actorId :brn-market-entry-compliance/actionTimestamp :brn-market-entry-compliance/decisionOutcome :brn-market-entry-compliance/isVerified :brn-market-entry-compliance/entityId])
+    (:invariant "Audit ledger entries are append-only; once isVerified is true the entry is immutable and may not be modified or deleted.")
+    (:meaning "store"))
+
+  (relation :brn-market-entry-compliance/applicationHasRegistration
+    (:from :brn-market-entry-compliance/MarketEntryApplication)
+    (:to :brn-market-entry-compliance/RocbnRegistration)
+    (:foreign-key :brn-market-entry-compliance/entityId))
+
+  (relation :brn-market-entry-compliance/registrationParticipatesInProcurement
+    (:from :brn-market-entry-compliance/RocbnRegistration)
+    (:to :brn-market-entry-compliance/ProcurementRecord)
+    (:foreign-key :brn-market-entry-compliance/registrationId))
+
+  (relation :brn-market-entry-compliance/procurementGovernedByStatute
+    (:from :brn-market-entry-compliance/ProcurementRecord)
+    (:to :brn-market-entry-compliance/StatuteProvision)
+    (:foreign-key :brn-market-entry-compliance/procurementId))
+
+  (relation :brn-market-entry-compliance/statuteProvisionInformsCatalogEntry
+    (:from :brn-market-entry-compliance/StatuteProvision)
+    (:to :brn-market-entry-compliance/CultureCatalogEntry)
+    (:foreign-key :brn-market-entry-compliance/provisionId))
+
+  (relation :brn-market-entry-compliance/applicationRecordedInAuditLedger
+    (:from :brn-market-entry-compliance/MarketEntryApplication)
+    (:to :brn-market-entry-compliance/ComplianceAuditLedger)
+    (:foreign-key :brn-market-entry-compliance/entityId))
+
+  (action :brn-market-entry-compliance/submit-market-entry-application
+    (:target :brn-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a market-entry application record and transitions it to the intake phase."))
+
+  (action :brn-market-entry-compliance/file-rocbn-registration
+    (:target :brn-market-entry-compliance/RocbnRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a new company registration with the Registrar of Companies Brunei Darussalam."))
+
+  (action :brn-market-entry-compliance/award-procurement
+    (:target :brn-market-entry-compliance/ProcurementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the contract award decision for an e-procurement exercise."))
+
+  (action :brn-market-entry-compliance/verify-culture-catalog-entry
+    (:target :brn-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms that a catalog entry's source URL was fetched and the summary matches the cited source."))
+
+  (action :brn-market-entry-compliance/append-audit-ledger-entry
+    (:target :brn-market-entry-compliance/ComplianceAuditLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable, cryptographically verifiable entry to the compliance audit ledger."))
+
+)
