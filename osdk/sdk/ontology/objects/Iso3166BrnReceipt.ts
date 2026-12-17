@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
-import type { ProcurementRecord } from './ProcurementRecord.js';
+import type { Iso3166BrnSchemeEntry } from './Iso3166BrnSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RocbnRegistration {
+export namespace Iso3166BrnReceipt {
   export type PropertyKeys =
-    | 'companyName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'paidCapital'
-    | 'registrationDate'
-    | 'registrationId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applications: $SingleLinkAccessor<MarketEntryApplication>;
-    readonly procurements: ProcurementRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166BrnSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompanyName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly companyName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace RocbnRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace RocbnRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaidCapital'
+     *   display name: 'ReceiptId'
      */
-    readonly paidCapital: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'RootCid'
      */
-    readonly registrationId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace RocbnRegistration {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RocbnRegistration, RocbnRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BrnReceipt, Iso3166BrnReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RocbnRegistration.Props = keyof RocbnRegistration.Props,
-  > = $Osdk.Instance<RocbnRegistration, OPTIONS, K>;
+    K extends keyof Iso3166BrnReceipt.Props = keyof Iso3166BrnReceipt.Props,
+  > = $Osdk.Instance<Iso3166BrnReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RocbnRegistration.Props = keyof RocbnRegistration.Props,
+    K extends keyof Iso3166BrnReceipt.Props = keyof Iso3166BrnReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RocbnRegistration extends $ObjectTypeDefinition {
+export interface Iso3166BrnReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RocbnRegistration';
-  primaryKeyApiName: 'registrationId';
+  apiName: 'Iso3166BrnReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RocbnRegistration.ObjectSet;
-    props: RocbnRegistration.Props;
-    linksType: RocbnRegistration.Links;
-    strictProps: RocbnRegistration.StrictProps;
-    requiredProps: 'registrationId';
-    apiName: 'RocbnRegistration';
-    description: 'A registration record filed with the Registrar of Companies Brunei Darussalam (ROCBN).';
-    displayName: 'ROCBN Company Registration';
+    objectSet: Iso3166BrnReceipt.ObjectSet;
+    props: Iso3166BrnReceipt.Props;
+    linksType: Iso3166BrnReceipt.Links;
+    strictProps: Iso3166BrnReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166BrnReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-BRN.';
+    displayName: 'ISO3166-BRN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface RocbnRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applications: $ObjectMetadata.Link<MarketEntryApplication, false>;
-      procurements: $ObjectMetadata.Link<ProcurementRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166BrnSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'registrationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompanyName'
+       *   display name: 'CanonicalTargetId'
        */
-      companyName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface RocbnRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface RocbnRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaidCapital'
+       *   display name: 'ReceiptId'
        */
-      paidCapital: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'RootCid'
        */
-      registrationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface RocbnRegistration extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RocbnRegistration';
+    rid: 'ri.Iso3166BrnReceipt';
     status: 'ACTIVE';
-    titleProperty: 'registrationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RocbnRegistration = {
+export const Iso3166BrnReceipt = {
   type: 'object',
-  apiName: 'RocbnRegistration',
+  apiName: 'Iso3166BrnReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'registrationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RocbnRegistration',
+    rid: 'ri.Iso3166BrnReceipt',
   },
-} satisfies RocbnRegistration & { internalDoNotUseMetadata: { rid: string } } as RocbnRegistration;
+} satisfies Iso3166BrnReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166BrnReceipt;
