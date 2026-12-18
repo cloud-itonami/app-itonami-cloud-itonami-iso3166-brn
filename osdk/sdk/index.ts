@@ -1,22 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  awardProcurement,
-  fileRocbnRegistration,
-  submitMarketEntryApplication,
-  verifyCultureCatalogEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceAuditLedger,
-  CultureCatalogEntry,
-  MarketEntryApplication,
-  ProcurementRecord,
-  RocbnRegistration,
-  StatuteProvision,
+  RepositoryAnchor,
+  Iso3166BrnConceptNode,
+  Iso3166BrnCrosswalkEdge,
+  Iso3166BrnReceipt,
+  Iso3166BrnSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
